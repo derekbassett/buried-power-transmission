@@ -1,0 +1,83 @@
+-- Shared configuration for buried-power-transmission, required by both
+-- data.lua (entities/items/corpses) and data-final-fixes.lua (stats/recipes/tech).
+-- Keeping the tier list in one place means the two data stages never drift apart.
+
+local shared = {}
+
+shared.mod = "__buried-power-transmission__"
+
+-- Build the internal prototype name for a tier. This prefix is final and must
+-- never change (the mod portal name derives from info.json, entity names from here).
+function shared.name(key)
+    return "bpt-manhole-" .. key
+end
+
+-- The core mechanic: a "walkable" collision mask verified against vanilla
+-- core/lualib/collision-mask-defaults.lua.
+--
+-- Entities collide only when they share a layer. Reference vanilla masks:
+--   building()  = {item, meltable, object, player, water_tile, is_object, is_lower_object}
+--   car         = {player, car, train, is_object}
+--   character   = {player, train, is_object}
+--   unit(biter) = {player, train, is_object}
+--
+-- We include plain `object` (shared by every building/belt) so buildings can't be
+-- placed on top, but we deliberately OMIT `player`, `car`, and `is_object` so that
+-- cars, tanks, the player, and biters pass straight through and biters won't target
+-- the vault. `water_tile` blocks placement on water; `meltable` keeps Aquilo
+-- ice-foundation rules consistent with buildings.
+--
+-- Do NOT add `is_object`, `player`, or `car` here -- that breaks drive-over.
+-- `rail` is a deliberate design decision: it blocks laying track over a vault.
+shared.walkable_mask = {
+    layers = {
+        floor = true,
+        item = true,
+        object = true,
+        rail = true,
+        water_tile = true,
+        meltable = true,
+        is_lower_object = true,
+    },
+}
+
+-- One entry per vanilla pole we twin. `src` is the live pole prototype we copy
+-- stats/recipe/tech from, so overhaul rebalances are inherited rather than hardcoded.
+-- No substation twin: its identity is supply area, and it comes after big pole.
+shared.tiers = {
+    {
+        key = "small",
+        src = "small-electric-pole",
+        tint = { r = 0.80, g = 0.52, b = 0.25 }, -- copper
+        cover = "manhole-cover.png",
+        cover_size = 64,
+        remnant = "manhole-remnant.png",
+        remnant_size = 64,
+        collision_box = { { -0.4, -0.4 }, { 0.4, 0.4 } }, -- 1x1
+        selection_box = { { -0.5, -0.5 }, { 0.5, 0.5 } },
+    },
+    {
+        key = "medium",
+        src = "medium-electric-pole",
+        tint = { r = 0.60, g = 0.63, b = 0.67 }, -- steel
+        cover = "manhole-cover.png",
+        cover_size = 64,
+        remnant = "manhole-remnant.png",
+        remnant_size = 64,
+        collision_box = { { -0.4, -0.4 }, { 0.4, 0.4 } }, -- 1x1
+        selection_box = { { -0.5, -0.5 }, { 0.5, 0.5 } },
+    },
+    {
+        key = "big",
+        src = "big-electric-pole",
+        tint = { r = 0.42, g = 0.47, b = 0.58 }, -- iron
+        cover = "manhole-cover-big.png",
+        cover_size = 128,
+        remnant = "manhole-remnant-big.png",
+        remnant_size = 128,
+        collision_box = { { -0.9, -0.9 }, { 0.9, 0.9 } }, -- 2x2, mirrors big pole
+        selection_box = { { -1, -1 }, { 1, 1 } },
+    },
+}
+
+return shared

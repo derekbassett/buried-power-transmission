@@ -1,83 +1,87 @@
-[![Release](https://github.com/fgardt/factorio-mod-template/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/fgardt/factorio-mod-template/actions/workflows/release.yml)
-<!--                           ^======[REPLACE THIS]======^                                                                          ^======[REPLACE THIS]======^  -->
+[![Release](https://github.com/derekbassett/buried-power-transmission/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/derekbassett/buried-power-transmission/actions/workflows/release.yml)
 
-# factorio-mod-template
+# Buried Power Transmission
 
-A small Factorio Mod template which also contains GitHub Actions for automatic changelog generation, packaging and releasing to the [Factorio Mod Portal](https://mods.factorio.com)
+Replaces long pole runs with **manhole vaults you can drive straight over**. Same
+wire reach as vanilla poles, no supply area, no collision with vehicles or biters,
+but still blocks building placement. Script-free, zero UPS impact. Never take out
+an outpost's power with your tank again.
 
-# How it works
+## What it does
 
-This template uses [semantic-release](https://github.com/semantic-release/semantic-release) to automate the changelog generation aswell as packaging and releasing of the mod. \
-To achieve this it analyzes your commit messages to figure out what the new version should be and what to put into the changelog.
-Packaging and releasing to the factorio mod portal is done with [this plugin](https://github.com/fgardt/semantic-release-factorio). \
-Additionally the GitHub Action will also create a release in your repository on GitHub itself.
+Adds three "manhole vault" entities that twin the vanilla electric poles:
 
-Once you push new commits to the main branch the release action will trigger. \
-First it will analyze all commits since the last release (determined from the last tag) to figure out if a new version should be released and what version it should be. \
-To make this possible you need to follow a commit message convention. The default convention this template uses is [conventional commits](https://www.conventionalcommits.org/en/v1.0.0/) with the following types:
+| Vault | Twins | Footprint | Wire reach |
+| ----- | ----- | --------- | ---------- |
+| Small manhole vault | Small electric pole | 1×1 | inherited from small pole |
+| Medium manhole vault | Medium electric pole | 1×1 | inherited from medium pole |
+| Big manhole vault | Big electric pole | 2×2 | inherited from big pole |
 
-| Commit type                 | Changelog section |
-| --------------------------- | ----------------- |
-| `feat` or `feature`         | `Features`        |
-| `fix`                       | `Bugfixes`        |
-| `perf` or `performance`     | `Optimizations`   |
-| `compat` or `compatibility` | `Compatibility`   |
-| `balance`                   | `Balancing`       |
-| `graphics`                  | `Graphics`        |
-| `sound`                     | `Sounds`          |
-| `gui`                       | `Gui`             |
-| `info`                      | `Info`            |
-| `locale`                    | `Locale`          |
-| `translate`                 | `Translation`     |
-| `control`                   | `Control`         |
-| `other`                     | `Changes`         |
+A vault carries power exactly as far as the pole it twins, but has **no supply
+area** — it is transmission only. You still place a real pole or substation where
+you actually need to power machines. There is intentionally no substation twin
+(a substation's whole identity is its supply area).
 
-Because a push to the main branch triggers the release action it is recommended to work on a separate branch until your work is done and then merge that branch into main to release it. \
-_Or you just work locally and if you want to release you push your changes to main, up to you how you want to do it ;)_
+### How the drive-over works
 
-# How to use
+Vaults use a custom collision mask that includes the generic `object` layer (shared
+by every building and belt) but omits the `player`, `car`, and `is_object` layers.
+The result:
 
-## Repository setup
+- **Cars, tanks, the player, and biters pass straight through** — and biters won't
+  target a vault.
+- **Buildings, belts, rails, and other poles cannot be placed on top** of a vault —
+  it still occupies buildable ground.
+- Vaults cannot be placed on water.
 
-Click the `Use this template` button and create your own repository.
+This is a pure data-stage entity definition. There is **no `control.lua`, no events,
+no runtime scripting** — hence the zero-UPS guarantee.
 
-Once you have your new repository you need to add a Factorio token as a GitHub Actions secret so that the mod releasing can work. \
-To get the token go to [Factorio's website](https://factorio.com/login) and login with your account. \
-Then you need to go to your [profile](https://factorio.com/profile) and generate a new API key. \
-The API key needs `Upload Mods`, `Publish Mods` and `Edit Mods` permissions. Copy the generated key.
+### Wires are buried
 
-Now you need to go to your repository settings > `Secrets and variables` > `Actions` and add a new Repository secret called `FACTORIO_TOKEN` with your copied key as the secret.
+Copper (and circuit) wires are hidden by design, so runs read as buried lines.
+Note this means wires are not drawn in alt-mode either.
 
-## Mod setup
+### Stats, recipes and tech are derived, not hardcoded
 
-- Swap out the [`LICENSE`](LICENSE) to your own liking _**(especially change out my name for yours)**_
-- Populate the [`info.json`](info.json) file with correct values _(the `version` field gets updated automatically)_
-- Add the corresponding text into [`locale.cfg`](locale/en/locale.cfg)
-- Add a `thumbnail.png` to the root of the repository
+Wire distance, health, and recipe ingredients are copied from the live pole
+prototypes at load time, and each vault's recipe is inserted into whatever
+technology unlocks the corresponding pole. This is done generically by scanning
+prototypes, so the mod inherits rebalances from overhaul mods automatically —
+including Pyanodon, where the pole techs are relocated (big pole behind niobium,
+medium behind chromium) with no Pyanodon-specific code.
 
-More details about a mods structure can be found in the [documentation](https://lua-api.factorio.com/latest/auxiliary/mod-structure.html).
+## Compatibility
 
-# Misc
+- Requires `base >= 2.0`. Loads with or without Space Age.
+- No hard dependency on Space Age, Quality, or any overhaul mod.
 
-## How the packaging works
+## Manual test checklist
 
-The [`semantic-release-factorio` plugin](https://github.com/fgardt/semantic-release-factorio) uses the `git archive` command to package the mod. \
-That way you can specify what folders / files to exclude from your packaged mod by specifying them in [`.gitattributes`](.gitattributes).
+Not yet automatically verifiable — confirm in-game before release:
 
-If you want to locally test packaging of your mod you can run the following command:
-```sh
-git archive --format zip --prefix [YOUR-MOD-NAME]/ --worktree-attributes --output [YOUR-MOD-NAME]_[VERSION].zip HEAD
-```
+1. Car and tank drive over all three vaults; player walks over them.
+2. Biters path through and do not attack vaults unprovoked.
+3. Assemblers, belts, rails, and other poles **cannot** be placed overlapping a vault.
+4. Vaults cannot be placed on water; Aquilo placement follows building rules (Space Age).
+5. Power flows manhole-to-manhole at exactly the source pole's wire reach; nothing
+   receives supply directly from a vault.
+6. Tech unlocks appear alongside the pole unlocks in vanilla **and** in a Pyanodon
+   load (small manhole craftable at game start, where the small pole is).
+7. Blueprint, deconstruct, undo, and upgrade-planner behave sanely; no crashes on
+   load with Space Age on or off.
 
-## Changing the commit message convention
+## Art
 
-If you want to change the commit message convention you can do so by changing the 2 `preset` fields in the [`.releaserc`](.releaserc) file. \
-Possible presets are: [`angular`](https://github.com/conventional-changelog/conventional-changelog/tree/master/packages/conventional-changelog-angular), [`atom`](https://github.com/conventional-changelog/conventional-changelog/tree/master/packages/conventional-changelog-atom), [`codemirror`](https://github.com/conventional-changelog/conventional-changelog/tree/master/packages/conventional-changelog-codemirror), [`ember`](https://github.com/conventional-changelog/conventional-changelog/tree/master/packages/conventional-changelog-ember), [`eslint`](https://github.com/conventional-changelog/conventional-changelog/tree/master/packages/conventional-changelog-eslint), [`express`](https://github.com/conventional-changelog/conventional-changelog/tree/master/packages/conventional-changelog-express), [`jquery`](https://github.com/conventional-changelog/conventional-changelog/tree/master/packages/conventional-changelog-jquery), [`jshint`](https://github.com/conventional-changelog/conventional-changelog/tree/master/packages/conventional-changelog-jshint), [`conventionalcommits`](https://github.com/conventional-changelog/conventional-changelog/tree/master/packages/conventional-changelog-conventionalcommits).
+Ships with placeholder cover art for now; see [`ATTRIBUTION.md`](ATTRIBUTION.md) for
+the planned CC0 final textures.
 
-Additionally you also need to modify the worflow file [`.github/workflows/release.yml`](.github/workflows/release.yml) to use the package that corresponds to your chosen preset. \
-Replace `conventional-changelog-conventionalcommits` with `conventional-changelog-[YOUR PRESET]` accordingly.
+## Releasing
 
-## Need help?
-
-Checkout the [official Factorio Discord](https://discord.gg/factorio) and check the `#mod-dev-guide` channel. \
-There is also the [Lua API documentation](https://lua-api.factorio.com/latest/) and the [modding section in the wiki](https://wiki.factorio.com/Modding).
+This repo auto-releases via [semantic-release](https://github.com/semantic-release/semantic-release)
+on every push to `main`: the version and `changelog.txt` are derived from
+[Conventional Commit](https://www.conventionalcommits.org/) messages and published
+to the [Factorio Mod Portal](https://mods.factorio.com). Do not hand-edit the
+`version` field in `info.json` or `changelog.txt`. Work on a branch and merge to
+`main` to cut a release. Commit-type → changelog-section mapping lives in
+[`.releaserc`](.releaserc).
