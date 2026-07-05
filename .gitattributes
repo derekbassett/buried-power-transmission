@@ -30,3 +30,6 @@
 # include folders, exclude folders starting with .
 */ export-ignore=false
 .*/ export-ignore
+
+# personal working notes: tracked in git, but not shipped in the release zip
+TASK.md export-ignore
