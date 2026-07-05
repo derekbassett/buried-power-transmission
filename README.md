@@ -68,7 +68,8 @@ Not yet automatically verifiable — confirm in-game before release:
 1. Car and tank drive over all three vaults; player walks over them.
 2. Biters path through and do not attack vaults unprovoked.
 3. Assemblers, belts, rails, and other poles **cannot** be placed overlapping a vault.
-4. Vaults cannot be placed on water; Aquilo placement follows building rules (Space Age).
+4. Vaults cannot be placed on water; on Aquilo they can be placed directly on ice,
+   the same as vanilla electric poles (Space Age).
 5. Power flows manhole-to-manhole at exactly the source pole's wire reach; nothing
    receives supply directly from a vault.
 6. Tech unlocks appear alongside the pole unlocks in vanilla **and** in a Pyanodon

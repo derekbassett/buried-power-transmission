@@ -24,8 +24,12 @@ end
 -- We include plain `object` (shared by every building/belt) so buildings can't be
 -- placed on top, but we deliberately OMIT `player`, `car`, and `is_object` so that
 -- cars, tanks, the player, and biters pass straight through and biters won't target
--- the vault. `water_tile` blocks placement on water; `meltable` keeps Aquilo
--- ice-foundation rules consistent with buildings.
+-- the vault. `water_tile` blocks placement on water.
+--
+-- We intentionally match vanilla electric poles by NOT including `meltable`: poles
+-- can be placed directly on Aquilo ice, and vaults twin the poles, so they should
+-- too. (Adding `meltable` would make vaults follow building rules and require
+-- foundation on ice, unlike the poles they replace.)
 --
 -- Do NOT add `is_object`, `player`, or `car` here -- that breaks drive-over.
 -- `rail` is a deliberate design decision: it blocks laying track over a vault.
@@ -36,7 +40,6 @@ shared.walkable_mask = {
         object = true,
         rail = true,
         water_tile = true,
-        meltable = true,
         is_lower_object = true,
     },
 }
