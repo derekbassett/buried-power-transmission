@@ -59,7 +59,7 @@ shared.tiers = {
     {
         key = "medium",
         src = "medium-electric-pole",
-        tint = { r = 0.60, g = 0.63, b = 0.67 }, -- steel
+        tint = { r = 0.66, g = 0.45, b = 0.31 }, -- warm wood, matches medium pole
         cover = "manhole-cover.png",
         cover_size = 64,
         remnant = "manhole-remnant.png",
