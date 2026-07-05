@@ -48,6 +48,9 @@ shared.tiers = {
     {
         key = "small",
         src = "small-electric-pole",
+        -- Group the three vaults together right after the poles (a/b/c) and before
+        -- the substation (d) in the energy-pipe-distribution subgroup, small->big.
+        order = "a[energy]-cc[bpt-manhole]-a[small]",
         tint = { r = 0.80, g = 0.52, b = 0.25 }, -- copper
         cover = "manhole-cover.png",
         cover_size = 64,
@@ -59,6 +62,7 @@ shared.tiers = {
     {
         key = "medium",
         src = "medium-electric-pole",
+        order = "a[energy]-cc[bpt-manhole]-b[medium]",
         tint = { r = 0.66, g = 0.45, b = 0.31 }, -- warm wood, matches medium pole
         cover = "manhole-cover.png",
         cover_size = 64,
@@ -70,6 +74,7 @@ shared.tiers = {
     {
         key = "big",
         src = "big-electric-pole",
+        order = "a[energy]-cc[bpt-manhole]-c[big]",
         tint = { r = 0.42, g = 0.47, b = 0.58 }, -- iron
         cover = "manhole-cover-big.png",
         cover_size = 128,

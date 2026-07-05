@@ -74,7 +74,7 @@ for _, cfg in ipairs(shared.tiers) do
     item.icon_size = nil
     item.icons = tier_icons(cfg)
     item.place_result = name
-    item.order = (item.order or "a") .. "-bpt" -- sort right after the matching pole
+    item.order = cfg.order -- grouped after the poles; see manhole-shared.lua
 
     ----------------------------------------------------------------------------
     -- Remnant corpse (reuses the cover art with a crack overlay)

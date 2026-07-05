@@ -35,7 +35,10 @@ for _, cfg in ipairs(shared.tiers) do
         recipe.result_count = nil
         recipe.main_product = nil
         recipe.results = { { type = "item", name = name, amount = 1 } }
-        recipe.order = (pole_recipe.order or "a") .. "-bpt"
+        -- Leave recipe.order/subgroup unset so the recipe inherits them from its
+        -- product (the vault item). Vanilla pole recipes have no explicit order, so
+        -- setting one here previously collapsed all three to the same value and
+        -- sorted them (by name) ahead of the poles.
         -- If the pole recipe is craftable from game start, so is the manhole.
         recipe.enabled = pole_recipe.enabled
 
