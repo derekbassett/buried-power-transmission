@@ -42,6 +42,11 @@ no runtime scripting** — hence the zero-UPS guarantee.
 Copper (and circuit) wires are hidden by design, so runs read as buried lines.
 Note this means wires are not drawn in alt-mode either.
 
+> **Gotcha:** because the wires are hidden, it is not obvious when a vault is
+> connected to a nearby pole (or to another vault). If a pole isn't getting power,
+> check that it actually sits within the vault's wire reach — there's no visible
+> line to confirm the connection.
+
 ### Stats, recipes and tech are derived, not hardcoded
 
 Wire distance, health, and recipe ingredients are copied from the live pole
