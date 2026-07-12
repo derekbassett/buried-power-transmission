@@ -44,6 +44,15 @@ shared.walkable_mask = {
     },
 }
 
+-- Ingredient substitution for derived vault recipes. A buried concrete/brick
+-- vault shouldn't be made of wood, so any "wood-like" ingredient in the twinned
+-- pole recipe is rewritten to `wood_replacement`. Keyed by item name so overhaul
+-- raw-wood items can be added here without touching the derivation logic. The
+-- swap in data-final-fixes.lua is guarded on the replacement item existing, so a
+-- mod that removes stone-brick simply leaves the wood ingredient in place.
+shared.wood_like = { wood = true, log = true, ["treated-wood"] = true }
+shared.wood_replacement = "stone-brick"
+
 -- One entry per vanilla pole we twin. `src` is the live pole prototype we copy
 -- stats/recipe/tech from, so overhaul rebalances are inherited rather than hardcoded.
 -- No substation twin: its identity is supply area, and it comes after big pole.

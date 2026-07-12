@@ -25,14 +25,25 @@ for _, cfg in ipairs(shared.tiers) do
     -- category/energy, just producing the manhole item instead.
     local pole_recipe = data.raw.recipe[cfg.src]
     if pole_recipe and data.raw.item[name] then
-        local recipe = table.deepcopy(pole_recipe)
+        local recipe = table.deepcopy(pole_recipe) --[[@as data.RecipePrototype]]
         recipe.name = name
+
+        -- Swap wood-like ingredients for stone brick: a buried vault is masonry,
+        -- not a wooden pole. Per-ingredient and guarded on the replacement item
+        -- existing, so poles without wood (medium/big) and mods without stone
+        -- brick are left untouched. Ingredients are 2.0 {type,name,amount} tables.
+        if data.raw.item[shared.wood_replacement] then
+            for _, ingredient in ipairs(recipe.ingredients or {}) do
+                if shared.wood_like[ingredient.name] then
+                    ingredient.name = shared.wood_replacement
+                end
+            end
+        end
+
         recipe.localised_name = nil
         recipe.icon = nil
         recipe.icon_size = nil
         recipe.icons = { { icon = shared.mod .. "/graphics/icons/manhole.png", icon_size = 64, tint = cfg.tint } }
-        recipe.result = nil
-        recipe.result_count = nil
         recipe.main_product = nil
         recipe.results = { { type = "item", name = name, amount = 1 } }
         -- Leave recipe.order/subgroup unset so the recipe inherits them from its
