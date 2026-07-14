@@ -53,6 +53,12 @@ shared.walkable_mask = {
 shared.wood_like = { wood = true, log = true, ["treated-wood"] = true }
 shared.wood_replacement = "stone-brick"
 
+-- Fixed yellow "safety band" applied to the ring sprite layer on every tier, so a
+-- placed vault is easy to spot on any terrain. The ring is a grayscale annulus
+-- (graphics/entity/manhole-ring*.png); this tint colorizes it at runtime, exactly
+-- as each tier's `tint` colorizes the grayscale plate. See data.lua.
+shared.ring_tint = { r = 0.95, g = 0.80, b = 0.15 }
+
 -- One entry per vanilla pole we twin. `src` is the live pole prototype we copy
 -- stats/recipe/tech from, so overhaul rebalances are inherited rather than hardcoded.
 -- No substation twin: its identity is supply area, and it comes after big pole.
@@ -63,9 +69,11 @@ shared.tiers = {
         -- Group the three vaults together right after the poles (a/b/c) and before
         -- the substation (d) in the energy-pipe-distribution subgroup, small->big.
         order = "a[energy]-cc[bpt-manhole]-a[small]",
-        tint = { r = 0.80, g = 0.52, b = 0.25 }, -- copper
+        tint = { r = 0.90, g = 0.62, b = 0.34 }, -- copper (lightened for visibility)
         cover = "manhole-cover.png",
         cover_size = 64,
+        ring = "manhole-ring.png",
+        ring_size = 96,
         remnant = "manhole-remnant.png",
         remnant_size = 64,
         collision_box = { { -0.4, -0.4 }, { 0.4, 0.4 } }, -- 1x1
@@ -75,9 +83,11 @@ shared.tiers = {
         key = "medium",
         src = "medium-electric-pole",
         order = "a[energy]-cc[bpt-manhole]-b[medium]",
-        tint = { r = 0.66, g = 0.45, b = 0.31 }, -- warm wood, matches medium pole
+        tint = { r = 0.76, g = 0.55, b = 0.40 }, -- warm wood (lightened for visibility)
         cover = "manhole-cover.png",
         cover_size = 64,
+        ring = "manhole-ring.png",
+        ring_size = 96,
         remnant = "manhole-remnant.png",
         remnant_size = 64,
         collision_box = { { -0.4, -0.4 }, { 0.4, 0.4 } }, -- 1x1
@@ -87,9 +97,11 @@ shared.tiers = {
         key = "big",
         src = "big-electric-pole",
         order = "a[energy]-cc[bpt-manhole]-c[big]",
-        tint = { r = 0.42, g = 0.47, b = 0.58 }, -- iron
+        tint = { r = 0.54, g = 0.59, b = 0.70 }, -- iron (lightened for visibility)
         cover = "manhole-cover-big.png",
         cover_size = 128,
+        ring = "manhole-ring-big.png",
+        ring_size = 192,
         remnant = "manhole-remnant-big.png",
         remnant_size = 128,
         collision_box = { { -0.9, -0.9 }, { 0.9, 0.9 } }, -- 2x2, mirrors big pole
