@@ -30,8 +30,8 @@ foreach ($e in $expected) {
         $c = [int]($e.Size / 2)
         if ($bmp.GetPixel($c, $c).A -ne 0) { $failures += "$($e.Path): centre hole not transparent" }
 
-        # Sample the band on the +x axis at 40% of size (between inner 0.313 and outer 0.479).
-        $bx = [int]($c + $e.Size * 0.40)
+        # Sample the band on the +x axis at 35% of size (between inner 0.313 and outer 0.396).
+        $bx = [int]($c + $e.Size * 0.35)
         $band = $bmp.GetPixel($bx, $c)
         if ($band.A -ne 255) { $failures += "$($e.Path): band not opaque at x=$bx (A=$($band.A))" }
         if ([math]::Abs($band.R - $band.G) -gt 8 -or [math]::Abs($band.G - $band.B) -gt 8) {

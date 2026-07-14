@@ -14,7 +14,7 @@ Add-Type -AssemblyName System.Drawing
 
 $BandGray    = 230     # bright, so the yellow tint reads clean (tint multiplies RGB)
 $InnerRxFrac = 0.313   # inner x-radius / size  (~ plate outer edge once centred)
-$OuterRxFrac = 0.479   # outer x-radius / size  (~2% canvas margin)
+$OuterRxFrac = 0.396   # outer x-radius / size  (band width = Outer - Inner ~= 0.083)
 
 function New-RingBitmap([int]$Size, [double]$Aspect) {
     $bmp = New-Object System.Drawing.Bitmap($Size, $Size, `
