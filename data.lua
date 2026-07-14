@@ -49,6 +49,18 @@ for _, cfg in ipairs(shared.tiers) do
     -- Flat manhole cover sprite (placeholder art; see ATTRIBUTION.md).
     entity.pictures = {
         layers = {
+            -- Yellow "safety band" so the vault is easy to spot on any terrain.
+            -- Grayscale annulus tinted at runtime; larger canvas than the plate so
+            -- it encircles and extends past the cover. Bottom layer: plate on top.
+            {
+                filename = shared.mod .. "/graphics/entity/" .. cfg.ring,
+                priority = "extra-high",
+                width = cfg.ring_size,
+                height = cfg.ring_size,
+                scale = 0.5,
+                tint = shared.ring_tint,
+                direction_count = 1,
+            },
             {
                 filename = shared.mod .. "/graphics/entity/" .. cfg.cover,
                 priority = "extra-high",
