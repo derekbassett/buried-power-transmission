@@ -33,3 +33,7 @@
 
 # personal working notes: tracked in git, but not shipped in the release zip
 TASK.md export-ignore
+
+# design docs and specs: tracked in git, but not shipped in the release zip
+docs/ export-ignore
+docs/** export-ignore
