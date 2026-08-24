@@ -21,7 +21,7 @@ stop and flag it rather than adding a control stage.
   config, the `bpt-manhole-<key>` naming helper, and the `walkable_mask`. Edit tiers here, not in the
   stage files.
 - `data.lua` — for each tier, **deep-copies the live vanilla pole prototype** and overrides it into a
-  vault: `supply_area_distance = 0`, the walkable `collision_mask`, `draw_copper_wires = false`, a flat
+  vault: `supply_area_distance = 0`, the walkable `collision_mask`, wires re-anchored onto the flat cover, a flat
   manhole-cover sprite, plus a twin item and a remnant corpse. Deep-copying (not hardcoding) means
   `maximum_wire_distance`, `max_health`, and `connection_points` are inherited from base.
 - `data-final-fixes.lua` — runs after all other mods so it sees final balance. Re-syncs

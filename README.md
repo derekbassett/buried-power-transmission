@@ -37,15 +37,16 @@ The result:
 This is a pure data-stage entity definition. There is **no `control.lua`, no events,
 no runtime scripting** — hence the zero-UPS guarantee.
 
-### Wires are buried
+### Wires are drawn, anchored to the cover
 
-Copper (and circuit) wires are hidden by design, so runs read as buried lines.
-Note this means wires are not drawn in alt-mode either.
+Both copper and circuit wires are drawn. Burying the *entity* is the point of the
+mod; hiding the wires on top of that left power and circuit runs impossible to
+trace or debug across a field of vaults, so the lines stay visible.
 
-> **Gotcha:** because the wires are hidden, it is not obvious when a vault is
-> connected to a nearby pole (or to another vault). If a pole isn't getting power,
-> check that it actually sits within the vault's wire reach — there's no visible
-> line to confirm the connection.
+Because a vault is a flat plate rather than a pole, every wire is re-anchored onto
+the manhole cover itself instead of the top of the mast belonging to the pole the
+vault twins — otherwise the wires would float a few tiles up in mid-air. Red and
+green spread to either side of centre; the spread widens for the 2x2 big vault.
 
 ### Stats, recipes and tech are derived, not hardcoded
 

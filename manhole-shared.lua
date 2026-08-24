@@ -59,6 +59,15 @@ shared.wood_replacement = "stone-brick"
 -- as each tier's `tint` colorizes the grayscale plate. See data.lua.
 shared.ring_tint = { r = 0.95, g = 0.80, b = 0.15 }
 
+-- Wires are drawn -- copper and circuit both. The pole we deep-copy anchors its
+-- wires at the TOP of a ~3-tile-tall mast, so inheriting those offsets would leave
+-- them floating in mid-air above a flat plate. Re-anchor onto the cover instead:
+-- `circuit_wire_spread` is the horizontal offset in tiles from the vault centre
+-- (red right, green left; copper shares the red offset), and `circuit_wire_lift`
+-- nudges them up the plate so the wire reads as sitting on the cover rather than
+-- under it. Tuned per tier because the big vault's plate is 2x2.
+shared.circuit_wire_lift = -0.1
+
 -- One entry per vanilla pole we twin. `src` is the live pole prototype we copy
 -- stats/recipe/tech from, so overhaul rebalances are inherited rather than hardcoded.
 -- No substation twin: its identity is supply area, and it comes after big pole.
@@ -78,6 +87,7 @@ shared.tiers = {
         remnant_size = 64,
         collision_box = { { -0.4, -0.4 }, { 0.4, 0.4 } }, -- 1x1
         selection_box = { { -0.5, -0.5 }, { 0.5, 0.5 } },
+        circuit_wire_spread = 0.2,
     },
     {
         key = "medium",
@@ -92,6 +102,7 @@ shared.tiers = {
         remnant_size = 64,
         collision_box = { { -0.4, -0.4 }, { 0.4, 0.4 } }, -- 1x1
         selection_box = { { -0.5, -0.5 }, { 0.5, 0.5 } },
+        circuit_wire_spread = 0.2,
     },
     {
         key = "big",
@@ -106,6 +117,7 @@ shared.tiers = {
         remnant_size = 128,
         collision_box = { { -0.9, -0.9 }, { 0.9, 0.9 } }, -- 2x2, mirrors big pole
         selection_box = { { -1, -1 }, { 1, 1 } },
+        circuit_wire_spread = 0.4, -- wider plate, wider spread
     },
 }
 

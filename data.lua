@@ -35,10 +35,11 @@ for _, cfg in ipairs(shared.tiers) do
     entity.selection_box = cfg.selection_box
     entity.collision_mask = table.deepcopy(shared.walkable_mask)
 
-    -- The line is buried: hide copper (and circuit) wires. Note this also means
-    -- wires do not render in alt-mode.
-    entity.draw_copper_wires = false
-    entity.draw_circuit_wires = false
+    -- Wires stay visible. Burying the entity is the point of the mod; hiding the
+    -- wires on top of that left power and circuit runs impossible to trace or debug
+    -- across a field of vaults.
+    entity.draw_copper_wires = true
+    entity.draw_circuit_wires = true
 
     -- Clean up inherited fields that don't fit a flat, standalone vault.
     entity.next_upgrade = nil
@@ -77,6 +78,24 @@ for _, cfg in ipairs(shared.tiers) do
     -- count. Our cover is a single non-rotating variation, so keep exactly one
     -- connection point (the source pole ships several for its rotated graphics).
     entity.connection_points = { entity.connection_points[1] }
+
+    -- Re-anchor every wire onto the plate. The inherited offsets point at the top of
+    -- the source pole's mast (roughly 2.5-3.3 tiles up), which would leave the wires
+    -- floating above a flat cover. Copper is re-anchored too, since it is drawn. The
+    -- shadow offsets are set to match the wire offsets: a wire lying on the ground
+    -- casts no displaced shadow.
+    local point = entity.connection_points[1]
+    if point.wire then
+        local spread, lift = cfg.circuit_wire_spread, shared.circuit_wire_lift
+        point.wire.copper = { spread, lift }
+        point.wire.red = { spread, lift }
+        point.wire.green = { -spread, lift }
+        if point.shadow then
+            point.shadow.copper = { spread, lift }
+            point.shadow.red = { spread, lift }
+            point.shadow.green = { -spread, lift }
+        end
+    end
 
     ----------------------------------------------------------------------------
     -- Item
