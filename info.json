@@ -1,13 +1,13 @@
 {
-  "name": "[internal-mod-name]",
+  "name": "buried-power-transmission",
   "version": "0.0.0",
-  "title": "[MOD DISPLAY NAME]",
-  "author": "[YOUR MODS.FACTORIO.COM USERNAME]",
-  "homepage": "[HOMEPAGE/REPO URL]",
-  "description": "[SHORT DESCRIPTION]",
-  "factorio_version": "2.1",
+  "title": "Buried Power Transmission",
+  "author": "TheDreadPirate",
+  "homepage": "https://github.com/derekbassett/buried-power-transmission",
+  "description": "Replaces long pole runs with manhole vaults you can drive straight over. Same wire reach as vanilla poles, no supply area, no collision with vehicles or biters, but still blocks building placement. Script-free, zero UPS impact. Never take out an outpost's power with your tank again.",
+  "factorio_version": "2.0",
   "dependencies": [
-    "base"
+    "base >= 2.0"
   ],
   "expansion_required": false,
   "quality_required": false,
