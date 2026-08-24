@@ -6,3 +6,6 @@
 
 # Superpowers working plans are local scratch, not shipped
 docs/superpowers/plans/
+
+# local review notes, not part of the repo
+docs/2026-08-23-repo-review-findings.md
