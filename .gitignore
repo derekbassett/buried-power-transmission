@@ -3,3 +3,6 @@
 !.vscode/settings.json
 
 *.code-workspace
+
+# Superpowers working plans are local scratch, not shipped
+docs/superpowers/plans/
